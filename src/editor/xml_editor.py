@@ -224,35 +224,23 @@ class XMLEditor(Editor):
         return result
     
     def show_tree(self) -> str:
-        """Display XML tree structure."""
+        """
+        Display XML tree structure using Adapter pattern.
+        
+        This method has been refactored to use the unified TreeView renderer
+        with XMLTreeNode adapter, eliminating the previous duplicate tree
+        rendering logic.
+        """
         if not self.root:
             return "(空XML)"
         
-        return self._format_tree_node(self.root, "", True)
-    
-    def _format_tree_node(self, element: XMLElement, prefix: str, is_last: bool) -> str:
-        """Format a tree node with proper tree characters."""
-        result = []
+        # Import here to avoid circular dependency
+        from ..tree_view import TreeView, XMLTreeNode
         
-        # Current node
-        node_prefix = "└── " if is_last else "├── "
-        
-        # Format attributes
-        attrs = ', '.join(f'{k}="{v}"' for k, v in element.attributes.items())
-        result.append(f"{prefix}{node_prefix}{element.tag} [{attrs}]")
-        
-        # Text content
-        if element.text:
-            text_prefix = prefix + ("    " if is_last else "│   ")
-            result.append(f'{text_prefix}└── "{element.text}"')
-        
-        # Children
-        child_prefix = prefix + ("    " if is_last else "│   ")
-        for i, child in enumerate(element.children):
-            is_last_child = (i == len(element.children) - 1)
-            result.append(self._format_tree_node(child, child_prefix, is_last_child))
-        
-        return '\n'.join(result)
+        # Use adapter pattern: XMLTreeNode adapts XMLElement to TreeNode
+        root = XMLTreeNode(self.root)
+        # Use unified TreeView renderer
+        return TreeView.render(root)
     
     def get_element(self, element_id: str) -> Optional[XMLElement]:
         """Get element by ID."""

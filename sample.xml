@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="MyProject" id="proj1">
+    <src id="src1">
+        <file name="main.py" id="main">Main content</file>
+        <file name="utils.py" id="utils">Utils content</file>
+    </src>
+    <docs id="docs1">
+        <file name="README.md" id="readme">README content</file>
+    </docs>
+</project>
+
