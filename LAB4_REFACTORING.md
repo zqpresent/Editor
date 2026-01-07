@@ -690,6 +690,3 @@ Editor/
 
 ---
 
-**重构完成时间**: 2025-12-29  
-**设计模式**: Adapter Pattern  
-**参考**: VS Code TreeView Mechanism
